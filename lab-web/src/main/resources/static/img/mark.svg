@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Spring Core Lab">
+  <defs>
+    <linearGradient id="scl-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3B2F9E"/>
+      <stop offset="1" stop-color="#1D1A4A"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="url(#scl-bg)"/>
+  <path d="M41 82 L79 82 L88 97 Q89.5 100 86 100 H34 Q30.5 100 32 97 Z" fill="#F29E4C"/>
+  <path d="M49 20 H71 M54 20 V48 L28 94 Q25 104 36 104 H84 Q95 104 92 94 L66 48 V20" fill="none" stroke="#FBF7F0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke="#FBF7F0" stroke-width="3.5" stroke-linecap="round">
+    <line x1="60" y1="62" x2="47" y2="89"/>
+    <line x1="60" y1="62" x2="73" y2="89"/>
+  </g>
+  <circle cx="60" cy="62" r="7" fill="#2DC5B4" stroke="#FBF7F0" stroke-width="3"/>
+  <circle cx="47" cy="89" r="6" fill="#FBF7F0"/>
+  <circle cx="73" cy="89" r="6" fill="#FBF7F0"/>
+</svg>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title}">Spring Core Lab</title>
+    <meta name="description" content="Spring Core Lab — runnable exercises on inversion of control, dependency injection and loose coupling with Spring Boot 2.1 and Java 11.">
+    <meta name="theme-color" content="#1D1A4A">
+    <link rel="icon" type="image/svg+xml" th:href="@{/img/mark.svg}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header th:fragment="nav" class="nav">
+    <div class="wrap">
+        <a class="brand" th:href="@{/}">
+            <img th:src="@{/img/mark.svg}" alt="" width="34" height="34">
+            <span>Spring Core <b>Lab</b></span>
+        </a>
+        <nav class="nav-links" aria-label="Main">
+            <a class="hide-sm" th:href="@{/#modules}">Modules</a>
+            <a class="hide-sm" th:href="@{/#why}">Why DI</a>
+            <a class="hide-sm" th:href="@{/api/exercises}">API</a>
+            <a class="hide-sm" th:href="${githubUrl}" rel="noopener">GitHub</a>
+            <a class="btn btn-primary" th:href="@{/lab}">Open the lab</a>
+        </nav>
+    </div>
+</header>
+<footer th:fragment="footer">
+    <div class="wrap">
+        <span>Spring Core Lab · Java 11 · Spring Boot 2.1 · MIT License</span>
+        <span>Built by Sonny MBA — Montréal · <a th:href="${githubUrl}" rel="noopener">Source on GitHub</a></span>
+    </div>
+</footer>
+</body>
+</html>

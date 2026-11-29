@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: spring-core-lab
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  thymeleaf:
+    cache: true
+
+server:
+  port: ${SERVER_PORT:8115}
+  compression:
+    enabled: true
+    mime-types: text/html,text/css,application/javascript,application/json,image/svg+xml
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+info:
+  app:
+    name: Spring Core Lab
+    description: Exercises on IoC, dependency injection and loose coupling
+    version: '@project.version@'
+
+lab:
+  github-url: ${LAB_GITHUB_URL:https://github.com/mbasonny/spring-core-lab}

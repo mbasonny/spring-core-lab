@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="fragments :: head('Spring Core Lab — see the Spring container at work')"></head>
+<body>
+<header th:replace="fragments :: nav"></header>
+
+<main>
+    <section class="hero">
+        <div class="wrap">
+            <div>
+                <span class="eyebrow"><i></i>Java 11 · Spring Boot 2.1 · Interactive lab</span>
+                <h1>Watch the Spring container <em>wire your code</em>.</h1>
+                <p class="lead">
+                    Spring Core Lab turns the fundamentals — tight vs loose coupling, inversion of control,
+                    constructor, setter and autowired injection — into <strong th:text="${exerciseCount}">16</strong>
+                    small exercises you can run, tweak and trace live, with the real source code next to the result.
+                </p>
+                <div class="cta">
+                    <a class="btn btn-primary" th:href="@{/lab}">Start the first exercise →</a>
+                    <a class="btn btn-ghost" href="#modules">Browse the modules</a>
+                </div>
+                <p class="cta-note">No sign-up, no database: every run builds its own isolated
+                    <code>ApplicationContext</code> and closes it.</p>
+            </div>
+            <div class="console" aria-label="Example run">
+                <div class="console-bar"><i></i><i></i><i></i><span>coupling/applicationIOC.xml</span></div>
+<pre><span class="c">&lt;!-- the container decides, not UserManager --&gt;</span>
+<span class="k">&lt;bean</span> id=<span class="s">"nosqlProvider"</span>
+      class=<span class="s">"…loose.UserDatabaseNoSql"</span><span class="k">/&gt;</span>
+<span class="k">&lt;bean</span> id=<span class="s">"userManagerWithNoSql"</span> class=<span class="s">"…UserManager"</span><span class="k">&gt;</span>
+    <span class="k">&lt;constructor-arg</span> ref=<span class="s">"nosqlProvider"</span><span class="k">/&gt;</span>
+<span class="k">&lt;/bean&gt;</span></pre>
+                <ul class="trace-mini">
+                    <li><b class="t">CONTAINER</b><span>new ClassPathXmlApplicationContext(…)</span></li>
+                    <li><b class="t">CONTAINER</b><span>Bean 'nosqlProvider' ready (scope=singleton)</span></li>
+                    <li><b style="color:#FFC58A">INJECT</b><span>userManagerWithNoSql received UserDatabaseNoSql</span></li>
+                    <li><b style="color:#7EE7DA">OUTPUT</b><span>Awa Ngono, Douala — fetched from MongoDB</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <div class="stats">
+        <div class="wrap">
+            <div class="stat"><strong>3</strong><span>independent Maven modules</span></div>
+            <div class="stat"><strong th:text="${exerciseCount}">16</strong><span>runnable exercises</span></div>
+            <div class="stat"><strong>4</strong><span>configuration styles</span></div>
+            <div class="stat"><strong>100%</strong><span>offline &amp; open source</span></div>
+        </div>
+    </div>
+
+    <section class="block" id="modules">
+        <div class="wrap">
+            <div class="section-head">
+                <span class="eyebrow"><i></i>Curriculum</span>
+                <h2>Three modules, one mechanism per exercise.</h2>
+                <p>Each module is a small, independent Maven project. Pick an exercise to open it in the lab.</p>
+            </div>
+            <div class="modules">
+                <article th:each="entry, it : ${modules}" th:class="'module m-' + ${entry.key.name()}">
+                    <div class="module-icon" th:text="${it.count}">1</div>
+                    <span class="tag" th:text="${entry.key.artifactId}">lab-coupling</span>
+                    <h3 th:text="${entry.key.label}">Coupling</h3>
+                    <p th:text="${entry.key.summary}">Summary</p>
+                    <ol>
+                        <li th:each="ex : ${entry.value}">
+                            <a th:href="@{/lab(exercise=${ex.info().id})}">
+                                <span class="num" th:text="${T(com.sonnymba.springcorelab.web.catalog.ExerciseCatalog).number(ex.info())}">1.1</span>
+                                <span th:text="${ex.info().title}">Title</span>
+                            </a>
+                        </li>
+                    </ol>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="block" id="why" style="padding-top: 0">
+        <div class="wrap">
+            <div class="section-head">
+                <span class="eyebrow"><i></i>The point</span>
+                <h2>Why constructor injection makes code testable.</h2>
+                <p>Same feature, two designs. Only one of them can be unit-tested without a database.</p>
+            </div>
+            <div class="compare">
+                <div>
+                    <h3><span class="pill bad">TIGHT</span> The class builds its own dependency</h3>
+                    <div class="console">
+<pre><span class="k">public class</span> UserManager {
+    <span class="k">private final</span> UserDatabase db =
+        <span class="k">new</span> UserDatabase(); <span class="c">// hard-wired</span>
+
+    <span class="k">public</span> String getUserInfo() {
+        <span class="k">return</span> db.getUserDetails();
+    }
+}</pre>
+                    </div>
+                </div>
+                <div>
+                    <h3><span class="pill good">LOOSE</span> The dependency is handed over</h3>
+                    <div class="console">
+<pre><span class="k">public class</span> UserManager {
+    <span class="k">private final</span> UserDataProvider provider;
+
+    <span class="k">public</span> UserManager(UserDataProvider p) {
+        <span class="k">this</span>.provider = p; <span class="c">// container, test or fake</span>
+    }
+}</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="block" style="padding-top: 0">
+        <div class="wrap">
+            <div class="steps">
+                <div class="step"><h3>Pick a mechanism</h3><p>From the first XML bean to @Qualifier, lifecycle callbacks and ambiguous autowiring.</p></div>
+                <div class="step"><h3>Tweak the inputs</h3><p>Change the provider, the scope, the tone or the autowire mode — values flow into ${…} placeholders.</p></div>
+                <div class="step"><h3>Read the trace</h3><p>See what the container created, injected and destroyed, in order, next to the source code.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="block" style="padding-top: 0">
+        <div class="wrap">
+            <div class="cta-band">
+                <div>
+                    <h2>Ready to see IoC in action?</h2>
+                    <p>Open the lab — no account needed. Or call the REST API: <code>POST /api/exercises/{id}/run</code></p>
+                </div>
+                <a class="btn btn-amber" th:href="@{/lab}">Open the lab →</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="fragments :: footer"></footer>
+</body>
+</html>

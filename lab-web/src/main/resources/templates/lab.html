@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="fragments :: head('Lab — Spring Core Lab')"></head>
+<body>
+<header th:replace="fragments :: nav"></header>
+
+<main class="wrap lab" th:attr="data-selected=${selected},data-api=@{/api}">
+    <aside class="sidebar" aria-label="Exercises">
+        <th:block th:each="entry : ${modules}">
+            <h4 th:text="${entry.key.label}">Coupling</h4>
+            <a th:each="ex : ${entry.value}" th:href="@{/lab(exercise=${ex.info().id})}"
+               th:attr="data-id=${ex.info().id}" th:classappend="${ex.info().id == selected} ? 'active'">
+                <span class="num" th:text="${T(com.sonnymba.springcorelab.web.catalog.ExerciseCatalog).number(ex.info())}">1.1</span>
+                <span th:text="${ex.info().title}">Title</span>
+            </a>
+        </th:block>
+    </aside>
+
+    <div>
+        <section class="panel" id="exercise" aria-live="polite">
+            <div class="ex-head">
+                <div>
+                    <span class="badge" id="ex-number">…</span>
+                    <span class="badge style" id="ex-style"></span>
+                    <h1 id="ex-title">Loading…</h1>
+                    <span class="muted" id="ex-module"></span>
+                </div>
+            </div>
+            <p class="concept" id="ex-concept"></p>
+            <form class="params" id="run-form" novalidate>
+                <div id="ex-params" style="display:contents"></div>
+                <button class="btn btn-primary" type="submit" id="run-btn">▶ Run exercise</button>
+            </form>
+            <div class="error-box" id="run-error" hidden></div>
+        </section>
+
+        <section class="panel" id="result" hidden>
+            <div class="result-head">
+                <h2>Container trace</h2>
+                <span class="muted mono" id="result-meta"></span>
+            </div>
+            <div class="outcome" id="result-outcome"></div>
+            <ol class="trace" id="result-trace"></ol>
+            <div class="takeaway" id="ex-takeaway"></div>
+        </section>
+
+        <section class="panel">
+            <div class="result-head" style="margin-bottom: 12px"><h2>Source code</h2><span class="muted">straight from the module</span></div>
+            <div class="tabs" id="source-tabs" role="tablist"></div>
+            <pre class="code" id="source-code"><span class="ln" data-n="1">Loading…</span></pre>
+        </section>
+    </div>
+</main>
+
+<footer th:replace="fragments :: footer"></footer>
+<script th:src="@{/js/lab.js}"></script>
+</body>
+</html>

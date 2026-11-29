@@ -1,0 +1,11 @@
+# Developer profile: templates reloaded on each request, verbose logs for the lab packages.
+spring:
+  thymeleaf:
+    cache: false
+  resources:
+    cache:
+      period: 0
+
+logging:
+  level:
+    com.sonnymba.springcorelab: DEBUG
