@@ -1,0 +1,21 @@
+# Build
+target/
+!.mvn/wrapper/maven-wrapper.jar
+dist/
+node_modules/
+.angular/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Env & OS
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log

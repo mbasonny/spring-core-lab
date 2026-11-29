@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Inversion of control: the container, not UserManager, decides which UserDataProvider is used.
+  Three managers are wired to three implementations without touching a single line of Java.
+-->
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="relationalProvider" class="com.sonnymba.springcorelab.coupling.loose.UserDatabaseRelational"/>
+    <bean id="nosqlProvider" class="com.sonnymba.springcorelab.coupling.loose.UserDatabaseNoSql"/>
+    <bean id="webserviceProvider" class="com.sonnymba.springcorelab.coupling.loose.WebServiceDataProvider"/>
+
+    <bean id="userManagerWithRelational" class="com.sonnymba.springcorelab.coupling.loose.UserManager">
+        <constructor-arg ref="relationalProvider"/>
+    </bean>
+
+    <bean id="userManagerWithNoSql" class="com.sonnymba.springcorelab.coupling.loose.UserManager">
+        <constructor-arg ref="nosqlProvider"/>
+    </bean>
+
+    <bean id="userManagerWithWebService" class="com.sonnymba.springcorelab.coupling.loose.UserManager">
+        <constructor-arg ref="webserviceProvider"/>
+    </bean>
+</beans>
