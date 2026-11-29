@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The first bean: the container instantiates Greeting with its no-arg constructor,
+  then calls setMessage(...) and setCity(...). Values come from placeholders with defaults.
+-->
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           https://www.springframework.org/schema/beans/spring-beans.xsd
+                           http://www.springframework.org/schema/context
+                           https://www.springframework.org/schema/context/spring-context.xsd">
+
+    <context:property-placeholder/>
+
+    <bean id="greeting" class="com.sonnymba.springcorelab.ioc.xml.Greeting">
+        <property name="message" value="${message:Bienvenue au Spring Core Lab}"/>
+        <property name="city" value="${city:Montréal}"/>
+    </bean>
+</beans>
