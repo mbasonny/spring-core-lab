@@ -3,6 +3,7 @@ package com.sonnymba.springcorelab.core;
 import java.util.Map;
 
 import org.springframework.beans.BeansException;
+import org.springframework.beans.factory.config.BeanDefinition;
 import org.springframework.beans.factory.config.BeanPostProcessor;
 import org.springframework.beans.factory.config.ConfigurableListableBeanFactory;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
@@ -78,10 +79,13 @@ public final class LabContexts {
             Class<?> type = ClassUtils.getUserClass(bean);
             String packageName = type.getPackageName();
             if (packageName.startsWith("com.sonnymba.springcorelab") && !(bean instanceof Trace)) {
-                String scope = beanFactory.containsBeanDefinition(beanName)
-                        ? beanFactory.getBeanDefinition(beanName).getScope() : "";
+                String scope = "";
+                if (beanFactory.containsBeanDefinition(beanName)) {
+                    BeanDefinition definition = beanFactory.getBeanDefinition(beanName);
+                    scope = definition.isPrototype() ? "prototype" : definition.isSingleton() ? "singleton" : definition.getScope();
+                }
                 trace.container("Bean '" + beanName + "' ready (" + type.getSimpleName()
-                        + (scope == null || scope.isEmpty() ? "" : ", scope=" + scope) + ")");
+                        + (scope.isEmpty() ? "" : ", scope=" + scope) + ")");
             }
             return bean;
         }

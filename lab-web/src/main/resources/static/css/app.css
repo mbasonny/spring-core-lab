@@ -137,6 +137,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 
 /* ---------- lab page ---------- */
 .lab { display: grid; grid-template-columns: 290px 1fr; gap: 28px; padding: 28px 0 60px; align-items: start; }
+.lab > * { min-width: 0; }
+.ex-head h1, .concept, .outcome, .trace .msg { overflow-wrap: anywhere; }
 .sidebar { position: sticky; top: 86px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; max-height: calc(100vh - 110px); overflow: auto; }
 .sidebar h4 { margin: 14px 8px 6px; font-size: .74rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-family: var(--mono); }
 .sidebar h4:first-child { margin-top: 4px; }
@@ -191,12 +193,14 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   .stats .wrap { grid-template-columns: repeat(2, 1fr); }
   .stat:nth-child(2) { border-right: 0; }
   .lab { grid-template-columns: 1fr; }
-  .sidebar { position: static; max-height: none; }
+  .sidebar { position: static; max-height: none; order: 2; }
   .nav-links a.hide-sm { display: none; }
 }
 @media (max-width: 520px) {
   .panel { padding: 20px; }
-  .trace li { grid-template-columns: 26px 1fr; }
+  .trace li { grid-template-columns: 26px auto 1fr; }
+  .ex-head h1 { font-size: 1.6rem; }
+  .field { max-width: none; }
   .trace li .msg { grid-column: 1 / -1; }
   .cta-band { padding: 28px; }
 }
