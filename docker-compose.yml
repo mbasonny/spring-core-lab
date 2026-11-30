@@ -1,0 +1,19 @@
+# Spring Core Lab — the whole stack is a single Spring Boot service: the lab needs no
+# database (every exercise builds an in-memory ApplicationContext and closes it) and the
+# UI is server-rendered by Thymeleaf from the same application.
+name: spring-core-lab
+
+services:
+  app:
+    build: .
+    image: spring-core-lab:1.0.0
+    container_name: spring-core-lab-app
+    environment:
+      SERVER_PORT: 8115
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-default}
+      LAB_GITHUB_URL: ${LAB_GITHUB_URL:-https://github.com/mbasonny/spring-core-lab}
+      JAVA_TOOL_OPTIONS: ${JAVA_TOOL_OPTIONS:--Xmx384m -XX:+UseSerialGC}
+    ports:
+      - "${APP_PORT:-8115}:8115"
+    mem_limit: 640m
+    restart: unless-stopped
